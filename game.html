@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Invaders</title>
+    <link rel="stylesheet" href="./style/index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="game-wrapper">
+            <div class = "entities"></div>
+            <div class="main"></div>
+            <div class=lives>
+                <p>LIVES : </p>
+                <div class="life" id="life1">
+                    <img src="img/space_background_pack/space_background_pack/layers/lives.png" alt="lives">
+                </div>
+                <div class="life" id="life2">
+                    <img src="img/space_background_pack/space_background_pack/layers/lives.png" alt="lives">
+                </div>
+                <div class="life" id="life3">
+                    <img src="img/space_background_pack/space_background_pack/layers/lives.png" alt="lives">
+                </div>
+            </div>
+
+            <div class="current-score" style="margin-bottom: 10px;">
+                <p>SCORE : <span id="score-value"></span></p>
+            </div>
+            <div class="timer">
+                <p>TIMER : </p>
+            </div>
+            <div class="pause">
+                <div class="pause-btn">
+                    <img src="img/space_background_pack/space_background_pack/layers/pause.png" alt="pause">
+                </div>
+                <div class="pause-overlay" id="pause-menu">
+                    <div class="grouping">
+                        <h2>PAUSED</h2>
+                        <div class="pause-divider"></div>
+                        <div class="resume-btn" id="btn-continue">
+                            <p>RESUME</p>
+                        </div>
+                        <div class="restart-btn" id="btn-restart">
+                            <p>Restart</p>
+                        </div>
+                        <div class="menu-btn" id="btn-mainmenu">
+                            <p>MAIN MENU</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="win">
+                <h1>YOU WIN!</h1>
+                <p class="final-score" id="winScore">Final score : </p>
+                <div class="restart-btn" id="btn-win-restart">
+                    <p>Play Again</p>
+                </div>
+            </div>
+
+            <div class="lose">
+                <h1>GAME OVER</h1>
+                <p class="final-score" id="loseScore">Final score : </p>
+                <div class="restart-btn" id="btn-lose-restart">
+                    <p>Try Again</p>
+                </div>
+            </div>
+
+           
+
+            <div class="audio-toggle" id="audio-toggle" title="Toggle Sound">
+                <span class="material-symbols-outlined" id="audio-icon">volume_up</span>
+            </div>
+        </div>
+        <script src="./scripts/audio.js"></script>
+        <script src="./scripts/main.js"></script>
+        <script src="./scripts/game.js"></script>
+        <footer>
+        </footer>
+    </div>
+</body>
+
+</html>

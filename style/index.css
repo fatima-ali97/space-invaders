@@ -1,0 +1,539 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Pixelify Sans", monospace;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: url("../img/space_background_pack/space_background_pack/layers/space-bg.png");
+  background-size: cover;
+  background-repeat: repeat;
+}
+
+.game-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background-image:
+    url("../img/space_background_pack/space_background_pack/layers/stars.png"),
+    url("../img/space_background_pack/space_background_pack/layers/planet.png"),
+    url("../img/space_background_pack/space_background_pack/layers/planet2.png"),
+    url("../img/space_background_pack/space_background_pack/layers/planets.png");
+  background-repeat:
+    repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat;
+  background-size:
+    auto,
+    clamp(60px, 10vw, 150px),
+    clamp(50px, 8vw, 120px),
+    clamp(80px, 12vw, 200px);
+  background-position:
+    0 0,
+    70% 30%,
+    10% 80%,
+    85% 60%;
+  animation: bg-scroll 50s linear infinite;
+}
+
+.entities {
+  position: fixed;
+  width: 800px;
+  height: 600px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(var(--game-scale, 1));
+  transform-origin: center center;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* added layout adjustments to entities to fix layout page issue */
+
+.main {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* Background decoration layers merged into .game-wrapper multi-background */
+
+.enemy1,
+.enemy2,
+.enemy3 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.enemy1 {
+  top: 30%;
+}
+
+.enemy2 {
+  top: 45%;
+}
+
+.enemy3 {
+  top: 60%;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 24px);
+  white-space: nowrap;
+}
+
+.container img {
+  height: clamp(30px, 5vw, 70px);
+  width: auto;
+  flex-shrink: 0;
+  display: block;
+}
+
+.container p {
+  font-size: clamp(14px, 3vw, 50px);
+  color: #c67585;
+  padding: 0;
+}
+
+.press-btn {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.btn p {
+  font-size: clamp(40px, 3vw, 70px);
+  color: #c67585;
+  padding: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.lives {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 16px);
+  position: absolute;
+  top: 2%;
+  left: 2%;
+  z-index: 10;
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 16px);
+  position: absolute;
+  top: 10%;
+  right: 8%;
+  z-index: 10;
+}
+
+.lives p {
+  font-size: clamp(20px, 3vw, 40px);
+  color: #c67585;
+  position: static;
+  white-space: nowrap;
+}
+
+.timer p {
+  font-size: clamp(20px, 3vw, 40px);
+  color: #c67585;
+  position: static;
+  white-space: nowrap;
+}
+
+/*once pause icon is clicked, timer should pause too, 
+the pause btn is first clicked then the pause menu appears*/
+
+.pause {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 16px);
+  position: absolute;
+  top: 10%;
+  left: 2%;
+  z-index: 10;
+}
+
+.pause img {
+  height: clamp(40px, 3vw, 60px);
+  width: auto;
+  display: block;
+}
+
+.pause-overlay {
+  display: none;
+  /*only shown when pause is clicked*/
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vh, 30px);
+  background-image:
+    url("../img/space_background_pack/space_background_pack/layers/stars.png"),
+    url("../img/space_background_pack/space_background_pack/layers/space-bg.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.grouping {
+  border: 2px solid #c67585;
+  padding: clamp(70px, 1.5vh, 90px) clamp(40px, 4vw, 60px);
+  border-radius: 25px;
+  /* cursor: pointer; */
+  background-color: #2f1b22;
+
+  animation: pulse 4.5s ease-in-out infinite;
+}
+
+.pause-overlay h2 {
+  /* border: 2px dotted #4f2b37; */
+  padding: clamp(8px, 1.5vh, 16px) clamp(20px, 4vw, 50px);
+  border-radius: 15px;
+  /* cursor: pointer; */
+  text-align: center;
+  font-size: clamp(80px, 10vw, 120px);
+  color: #c67585;
+  /* background-color: #c67585; */
+  /* animation: pulse 5.5s ease-in-out infinite; */
+}
+
+.pause-divider {
+  width: clamp(100px, 20vw, 300px);
+  height: 1px;
+  background: #c67585;
+  opacity: 0.3;
+}
+
+/* for lives left for player, theres 3 and life lost for when player loses a life*/
+.life img {
+  height: clamp(30px, 3vw, 50px);
+  width: auto;
+  display: block;
+  transition: opacity 0.3s;
+}
+
+.life.lost img {
+  animation: none;
+  opacity: 0;
+}
+
+header {
+  text-align: center;
+  background: transparent;
+  color: #c67585;
+  padding: clamp(4px, 1vh, 14px);
+  font-size: clamp(28px, 7vw, 90px);
+  font-family: "Pixelify Sans", monospace;
+  flex-shrink: 0;
+}
+
+footer {
+  padding: clamp(4px, 1vh, 10px);
+  text-align: center;
+  font-size: clamp(8px, 1.5vw, 11px);
+  background: transparent;
+  color: white;
+  flex-shrink: 0;
+}
+
+.current-score {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 16px);
+  position: absolute;
+  top: 2%;
+  right: 7%;
+  z-index: 10;
+}
+
+.current-score p {
+  font-size: clamp(20px, 3vw, 40px);
+  color: #c67585;
+  position: static;
+  white-space: nowrap;
+}
+
+/* win and lose scrn display none until called to*/
+
+.win {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vh, 40px);
+  background-image:
+    url("../img/space_background_pack/space_background_pack/layers/stars.png"),
+    url("../img/space_background_pack/space_background_pack/layers/space-bg.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.lose {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vh, 40px);
+  background-image:
+    url("../img/space_background_pack/space_background_pack/layers/stars.png"),
+    url("../img/space_background_pack/space_background_pack/layers/space-bg.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.win h1 {
+  text-align: center;
+  font-size: clamp(40px, 10vw, 120px);
+  color: #c67585;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.lose h1 {
+  text-align: center;
+  font-size: clamp(40px, 10vw, 120px);
+  color: #c67585;
+  animation: shake 0.5s ease-in-out;
+}
+
+.final-score {
+  font-size: clamp(16px, 3vw, 40px);
+  color: #c67585;
+}
+
+.pause-btn {
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    0.2s,
+    transform 0.2s;
+}
+
+.restart-btn,
+.menu-btn {
+  border: 2px solid #c67585;
+  padding: clamp(8px, 1.5vh, 16px) clamp(20px, 4vw, 50px);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition:
+    0.2s,
+    transform 0.2s;
+}
+
+.restart-btn:hover,
+.menu-btn:hover {
+  background: #c67585;
+}
+
+.restart-btn:hover p,
+.menu-btn:hover p {
+  color: #2f1b22;
+}
+
+.restart-btn:active,
+.menu-btn:active {
+  transform: scale(0.95);
+}
+
+.restart-btn p,
+.menu-btn p {
+  font-size: clamp(25px, 2.5vw, 36px);
+  color: #c67585;
+  transition: color 0.2s;
+  text-align: center;
+}
+
+.resume-btn {
+  border: 2px solid #c67585;
+  padding: clamp(8px, 1.5vh, 16px) clamp(20px, 4vw, 50px);
+  margin-bottom: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    0.2s,
+    transform 0.2s;
+}
+
+.resume-btn:hover {
+  background: #c67585;
+}
+
+.resume-btn:hover p {
+  color: #4f2b37;
+}
+
+.resume-btn:active,
+.menu-btn:active {
+  transform: scale(0.95);
+}
+
+.resume-btn p {
+  font-size: clamp(25px, 2.5vw, 36px);
+  color: #c67585;
+  transition: color 0.2s;
+  text-align: center;
+}
+
+.player {
+  background: url("../img/space_background_pack/space_background_pack/layers/spacecraft.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.enemy-easy {
+  background: url("../img/space_background_pack/space_background_pack/layers/enemy1.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.enemy-mid {
+  background: url("../img/space_background_pack/space_background_pack/layers/enemy2.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.enemy-hard {
+  background: url("../img/space_background_pack/space_background_pack/layers/enemy3.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.bullet-player {
+  background: url("../img/space_background_pack/space_background_pack/layers/spacecraftLaser.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.bullet-enemy {
+  background: url("../img/space_background_pack/space_background_pack/layers/enemyLaser.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-10px);
+  }
+
+  40% {
+    transform: translateX(10px);
+  }
+
+  60% {
+    transform: translateX(-10px);
+  }
+
+  80% {
+    transform: translateX(10px);
+  }
+}
+
+/* Combined background scroll animation for .game-wrapper */
+@keyframes bg-scroll {
+  from {
+    background-position:
+      0 0,
+      70% 30%,
+      10% 80%,
+      85% 60%;
+  }
+
+  to {
+    background-position:
+      0 512px,
+      60% 30%,
+      20% 80%,
+      75% 60%;
+  }
+}
+
+.audio-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 200;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(47, 27, 34, 0.75);
+  border: 2px solid rgba(198, 117, 133, 0.5);
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    transform 0.2s,
+    box-shadow 0.3s;
+  pointer-events: auto;
+}
+
+.audio-toggle:hover {
+  background: rgba(198, 117, 133, 0.25);
+  border-color: #c67585;
+  transform: scale(1.1);
+  box-shadow: 0 0 16px rgba(198, 117, 133, 0.4);
+}
+
+.audio-toggle:active {
+  transform: scale(0.95);
+}
+
+.audio-toggle .material-symbols-outlined {
+  font-size: 24px;
+  color: #c67585;
+  transition: color 0.2s;
+  user-select: none;
+}

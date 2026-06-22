@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Invaders</title>
+    <link rel="stylesheet" href="./style/index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrap">
+        <header>Space Invaders</header>
+        <div class="game-wrapper">
+            <div class="main"></div>
+            <div class="stars"></div>
+            <div class="planet"></div>
+            <div class="planet2"></div>
+            <div class="planets"></div>
+            <div class="enemy1">
+                <div class="container">
+                    <img src="img/space_background_pack/space_background_pack/layers/enemy1.png"
+                        alt="Enemy character 1">
+                    <p> = 10 pts</p>
+                </div>
+            </div>
+            <div class="enemy2">
+                <div class="container">
+                    <img src="img/space_background_pack/space_background_pack/layers/enemy2.png"
+                        alt="Enemy character 1">
+                    <p> = 30 pts</p>
+                </div>
+            </div>
+            <div class="enemy3">
+                <div class="container">
+                    <img src="img/space_background_pack/space_background_pack/layers/enemy3.png"
+                        alt="Enemy character 1">
+                    <p> = 60 pts</p>
+                </div>
+            </div>
+            <a href = "game.html">
+            <div class = "press-btn">
+                <div class = "btn">
+                    <p>Press here to play!</p>
+                </div>
+            </div>
+        </a>
+            <div class="audio-toggle" id="audio-toggle" title="Toggle Sound">
+                <span class="material-symbols-outlined" id="audio-icon">volume_up</span>
+            </div>
+        </div>
+        <script src="./scripts/audio.js"></script>
+        <script src="./scripts/main.js"></script>
+       
+        <footer>
+        </footer>
+    </div>
+</body>
